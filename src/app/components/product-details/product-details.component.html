@@ -1,0 +1,18 @@
+<div class="container" *ngIf="product">
+  <a routerLink="/products">← Назад до списку</a>
+
+  <h1>{{ product.name }}</h1>
+  <p class="price">{{ product.price | currency }}</p>
+  <p>{{ product.description }}</p>
+
+  <hr>
+
+  <h3>Відгуки клієнтів</h3>
+  <div *ngIf="reviews.length === 0">Ще немає відгуків.</div>
+
+  <div class="review" *ngFor="let review of reviews">
+    <div class="rating">Оцінка: {{ review.rating }}/5</div>
+    <p>{{ review.comment }}</p>
+    <small>{{ review.createdAt | date }}</small>
+  </div>
+</div>
